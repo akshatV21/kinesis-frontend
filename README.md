@@ -21,6 +21,20 @@ Built with Vue 3, Vite, Pinia, and Tailwind CSS v4 — designed around tactile e
 
 ---
 
+## Table of Contents
+
+- [Visual Walkthrough](#visual-walkthrough)
+- [Core Capabilities](#core-capabilities)
+- [Tech Stack & Structure](#tech-stack--structure)
+- [Getting Started & Self-Hosting](#getting-started--self-hosting)
+  - [1. Instant Demo Mode (No Backend Required)](#1-instant-demo-mode-no-backend-required)
+  - [2. Local Development with Kinesis Backend](#2-local-development-with-kinesis-backend)
+  - [3. Self-Hosting with Docker](#3-self-hosting-with-docker)
+  - [4. Static Hosting (Vercel / Netlify / Cloudflare Pages / Nginx)](#4-static-hosting-vercel--netlify--cloudflare-pages--nginx)
+- [Environment Variables & Scripts](#environment-variables--scripts)
+
+---
+
 ## Visual Walkthrough
 
 ### Overview Dashboard
