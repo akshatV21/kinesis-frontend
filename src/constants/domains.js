@@ -1,0 +1,63 @@
+export const DOMAIN_META = {
+  sleep: {
+    key: "sleep",
+    code: "MOD · 02",
+    title: "Sleep Architecture",
+    IdleTitle: "Circadian Rest Standby",
+    activeTitle: "Sleep Cycle Recording",
+    subtitle: "Restorative Phase · Night & Day Telemetry",
+    targetMinutes: 480,
+    // 4-step minute thresholds for levels 1..4: <4h, 4-6h, 6-7.5h, 7.5h+
+    tableThresholds: [1, 240, 360, 450],
+    unitLabel: "rested",
+    icon: "solar:moon-sleep-linear",
+    coverUrl:
+      "https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/fb6415fd-bf4d-4ccf-8e9d-7ab445e99207_1600w.jpg",
+    coverAlt: "Isometric 3D architectural sanctuary",
+  },
+  coding: {
+    key: "coding",
+    code: "MOD · 03",
+    title: "Engineering & Deep Work",
+    IdleTitle: "Deep Work Standby",
+    activeTitle: "Flow Session Active",
+    subtitle: "Focused Architecture · Code & Systems",
+    targetMinutes: 180,
+    tableThresholds: [1, 60, 150, 240],
+    unitLabel: "coded",
+    icon: "solar:code-square-linear",
+    coverUrl:
+      "https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/7f78131e-65e9-49b2-aa1f-ccc33e28df9f_1600w.webp",
+    coverAlt: "Minimalist glass studio overlooking misty fjord",
+  },
+  movement: {
+    key: "movement",
+    code: "MOD · 05",
+    title: "Kinetic Telemetry",
+    IdleTitle: "Movement Standby",
+    activeTitle: "Kinetic Session Active",
+    subtitle: "Endurance · Walking & Running Cadence",
+    targetMinutes: 60,
+    tableThresholds: [1, 20, 45, 75],
+    unitLabel: "active",
+    icon: "solar:running-round-linear",
+    coverUrl:
+      "https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/d14dc069-558a-4c51-8aad-5cc237f9b61d_1600w.jpg",
+    coverAlt: "Kinetic abstract wave",
+  },
+  ideas: {
+    key: "ideas",
+    code: "MOD · 04",
+    title: "Concept & Idea Vault",
+    IdleTitle: "Idea Capture Ready",
+    activeTitle: "Drafting Concept",
+    subtitle: "Architectural Notes & Synthesis",
+    targetMinutes: 60,
+    tableThresholds: [1, 2, 4, 6],
+    unitLabel: "logged",
+    icon: "solar:lightbulb-minimalistic-linear",
+    coverUrl:
+      "https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/724142aa-44a6-48d3-9cf3-761e00d05b78_1600w.jpg",
+    coverAlt: "Deconstructed architectural pyramid",
+  },
+};

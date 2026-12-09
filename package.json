@@ -1,0 +1,32 @@
+{
+  "name": "kinesis",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:demo": "vite --mode demo",
+    "build": "vite build",
+    "build:demo": "vite build --mode demo",
+    "preview": "vite preview",
+    "preview:demo": "vite preview --mode demo"
+  },
+  "dependencies": {
+    "@iconify/vue": "^5.0.5",
+    "@tailwindcss/vite": "^4.3.5",
+    "dompurify": "^3.4.18",
+    "marked": "^18.2.1",
+    "pinia": "^4.0.3",
+    "tailwindcss": "^4.3.5",
+    "vue": "^3.5.42",
+    "vue-router": "^5.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.8",
+    "vite": "^8.2.2",
+    "vite-plugin-vue-devtools": "^8.2.1"
+  },
+  "engines": {
+    "node": "^22.18.0 || >=24.12.0"
+  }
+}

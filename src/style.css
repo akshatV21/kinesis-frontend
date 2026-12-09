@@ -1,0 +1,56 @@
+/* Import Fonts */
+@import url("https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,300,400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100..800&display=swap");
+
+/* Tailwind v4 Setup */
+@import "tailwindcss";
+
+@theme {
+  /* Colors from Sync Catalog spec */
+  --color-brand-primary: #8e0032;
+  --color-brand-secondary: #4a4743;
+  --color-brand-tertiary: #983500;
+  --color-brand-background: #ebe3dd;
+  --color-brand-surface: #f3ede8;
+  --color-brand-border: #c6c4c1;
+
+  /* Typography */
+  --font-sans: "Satoshi", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Geometry & Spacing base */
+  --radius-base: 4px;
+}
+
+/* Global Application Rules */
+@layer base {
+  body {
+    @apply bg-brand-background text-brand-secondary font-sans antialiased;
+    cursor: default;
+  }
+
+  /* Strict Cursor Rules */
+  a,
+  button,
+  [role="button"],
+  select,
+  summary {
+    cursor: pointer;
+  }
+
+  input,
+  textarea {
+    cursor: text;
+  }
+
+  /* Hide default scrollbars for the sleek app feel */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-brand-border/50 rounded-full;
+  }
+}
