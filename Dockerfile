@@ -8,19 +8,25 @@ RUN npm ci
 
 COPY . .
 
-ARG VITE_API_URL=http://localhost:8080/api
+ARG VITE_API_URL=/api
 ARG VITE_DEMO_MODE=false
 ENV VITE_API_URL=$VITE_API_URL
 ENV VITE_DEMO_MODE=$VITE_DEMO_MODE
 
 RUN npm run build
 
-# Stage 2: Serve static assets with Nginx SPA fallback
+# Stage 2: Serve static assets & proxy /api/* to private/upstream backend
 FROM nginx:alpine AS runner
 
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+ENV PORT=80
+ENV BACKEND_URL=http://localhost:8080
+
+COPY nginx.conf /etc/nginx/templates/default.conf.template
+COPY docker-entrypoint.sh /docker-entrypoint.sh
+RUN sed -i 's/\r$//' /docker-entrypoint.sh && chmod +x /docker-entrypoint.sh
+
 COPY --from=builder /app/dist /usr/share/nginx/html
 
 EXPOSE 80
 
-CMD ["nginx", "-g", "daemon off;"]
+ENTRYPOINT ["/docker-entrypoint.sh"]

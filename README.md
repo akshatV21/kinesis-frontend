@@ -144,30 +144,29 @@ Open `http://localhost:5173`. By default, `src/api/client.js` connects to `VITE_
 
 ### 3. Self-Hosting with Docker
 
-Because `VITE_API_URL` is baked into the client bundle at build time, pass it as a `--build-arg` pointing to your public or reverse-proxied backend API URL:
+The container uses an Nginx reverse proxy ([`nginx.conf`](./nginx.conf) + [`docker-entrypoint.sh`](./docker-entrypoint.sh)) that serves the Vite SPA and forwards `/api/*` requests to `BACKEND_URL` at runtime. Because the image defaults to `VITE_API_URL=/api`, all browser calls stay **same-origin** (no cross-site cookie issues) and you can point `BACKEND_URL` at a private internal hostname (such as Railway's `*.railway.internal` network) to avoid public backend egress:
 
 ```bash
-docker build \
-  --build-arg VITE_API_URL=https://api.yourdomain.com/api \
-  --build-arg VITE_DEMO_MODE=false \
-  -t kinesis-frontend .
+docker build -t kinesis-frontend .
 
 docker run -d \
   --name kinesis-web \
   --restart unless-stopped \
+  -e PORT=80 \
+  -e BACKEND_URL=http://kinesis-backend.railway.internal:8080 \
   -p 3000:80 \
   kinesis-frontend
 ```
 
-The included [`Dockerfile`](./Dockerfile) and [`nginx.conf`](./nginx.conf) compile the production bundle and configure `try_files $uri $uri/ /index.html;` so Vue Router history URLs (`/sleep`, `/coding`, `/ideas`, `/movement`, `/mobile/*`) work cleanly on direct page reloads.
+The container automatically detects the system DNS resolver (including IPv6 resolvers like Railway's `fd12::10`), strips any trailing slash from `BACKEND_URL`, and configures `try_files $uri $uri/ /index.html;` so Vue Router history URLs (`/sleep`, `/coding`, `/ideas`, `/movement`, `/mobile/*`) work cleanly on direct page reloads.
 
-> Remember to add your frontend origin (for example `https://app.yourdomain.com` or `http://localhost:3000`) to `CORS_ORIGIN` on the backend.
+> To bypass the Nginx proxy and have the browser call a public backend URL directly, pass `--build-arg VITE_API_URL=https://api.yourdomain.com/api` at build time. Remember to set `CORS_ORIGIN` on the backend to match your frontend origin (e.g. `https://kinesis.yourdomain.com`).
 
 ---
 
 ### 4. Static Hosting (Vercel / Netlify / Cloudflare Pages / Nginx)
 
-1. Set build-time environment variables (`VITE_API_URL`, `VITE_DEMO_MODE=false`).
+1. Set build-time environment variables (`VITE_API_URL=https://api.yourdomain.com/api`, `VITE_DEMO_MODE=false`).
 2. Run `npm run build` and publish `dist/`.
 3. Configure SPA fallback rewrites (`/* -> /index.html`).
 
@@ -175,10 +174,13 @@ The included [`Dockerfile`](./Dockerfile) and [`nginx.conf`](./nginx.conf) compi
 
 ## Environment Variables & Scripts
 
-| Variable | Default | Description |
-| :--- | :--- | :--- |
-| `VITE_API_URL` | `http://localhost:8080/api` | Base URL for the Kinesis NestJS API (including `/api`) |
-| `VITE_DEMO_MODE` | `false` | Set to `true` to use the in-browser demo simulator instead of network API calls |
+| Variable | Scope | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `VITE_API_URL` | Build-time | `http://localhost:8080/api` (`npm`), `/api` (Docker) | Base URL the browser calls (relative `/api` uses the Nginx reverse proxy) |
+| `VITE_DEMO_MODE` | Build-time | `false` | Set to `true` to use the in-browser demo simulator instead of network API calls |
+| `BACKEND_URL` | Runtime (Docker) | `http://localhost:8080` | Upstream NestJS server URL for Nginx `/api/*` proxying (`http://<private-host>:<port>`) |
+| `PORT` | Runtime (Docker) | `80` | Port Nginx listens on (IPv4 + IPv6) |
+| `NGINX_RESOLVER` | Runtime (Docker) | Auto from `/etc/resolv.conf` | Optional DNS resolver override for Nginx `proxy_pass` |
 
 | Script | Command | Description |
 | :--- | :--- | :--- |
